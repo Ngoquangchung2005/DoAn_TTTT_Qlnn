@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html  xmlns:th="http://www.thymeleaf.org" th:replace="~{user-base::layout(~{::section})}">
+<head>
+    <meta charset="UTF-8">
+    <title>Insert title here</title>
+</head>
+<body>
+<section>
+    <h4 style="text-align: center;">Mức lương của tôi tháng này</h4>
+    <hr>
+    <div class="container-fluid mt-3 table-tesponsive">
+
+
+        <table id="example" class="display nowrap" style="width:100%">
+            <thead>
+            <tr>
+                <th>Mã Lương</th>
+                <th>Tên Nhân Viên</th>
+                <th>Email</th>
+                <th>Tháng lương</th>
+
+                <th>Số Ngày Nghỉ</th>
+                <th>Thưởng (VND)</th>
+                <th>Tổng Lương (VND)</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="salary : ${salaries}">
+                <td th:text="'SAL' + ${salary.id}"></td>
+                <td>
+                    <span th:each="emp : ${employees}"
+                          th:if="${emp.id} == ${salary.employeeId}"
+                          th:text="${emp.employeeName}"></span>
+                </td>
+                <td>
+                    <span th:each="emp : ${employees}"
+                          th:if="${emp.id} == ${salary.employeeId}"
+                          th:text="${emp.email}"></span>
+                </td>
+                <td th:text="${salary.month}"></td>
+
+                <td th:text="${salary.leaveDays}"></td>
+                <td th:text="${salary.bonus}"></td>
+                <td th:text="${salary.totalSalary}"></td>
+
+            </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+</section>
+
+</body>
+</html>

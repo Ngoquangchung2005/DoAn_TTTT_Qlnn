@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base::layout(~{::section})}">
+<head>
+    <meta charset="UTF-8">
+    <title>Tính lương nhân viên</title>
+</head>
+<body>
+<section class="container mt-5">
+    <h4 class="text-center">Tính lương cho nhân viên</h4>
+    <hr>
+    <form th:action="@{/salarycalculate}" method="post">
+        <div class="mb-3">
+            <label for="employeeId" class="form-label">Chọn nhân viên</label>
+            <select class="form-select" name="employeeId" id="employeeId" required>
+                <option value="">-- Chọn nhân viên --</option>
+                <option th:each="e : ${employees}" th:value="${e.id}" th:text="${e.employeeName}"></option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="month" class="form-label">Tháng lương</label>
+            <input type="month" class="form-control" id="month" name="month" required>
+        </div>
+
+
+        <div class="mb-3">
+            <label for="leaveDays" class="form-label">Số ngày nghỉ</label>
+            <input type="number" class="form-control" id="leaveDays" name="leaveDays" required min="0">
+        </div>
+
+        <div class="mb-3">
+            <label for="bonus" class="form-label">Lương thưởng (VND)</label>
+            <input type="number" class="form-control" id="bonus" name="bonus" required min="0">
+        </div>
+
+        <button type="submit" class="btn btn-success">Tính lương</button>
+    </form>
+</section>
+</body>
+</html>

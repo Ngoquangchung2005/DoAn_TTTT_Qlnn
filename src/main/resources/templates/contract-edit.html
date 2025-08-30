@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm Hợp đồng</title>
+</head>
+<body>
+<section>
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card mt-3">
+                <div class="card-body">
+                    <h4 class="text-center text-primary">Thêm Hợp đồng Mới</h4>
+                    <hr>
+                    <form th:action="@{/contract-edit}" th:object="${contract}" method="post">
+                        <input type="hidden" th:field="*{id}"/>
+                        <div class="row">
+
+                            <!-- Tên hợp đồng -->
+                            <div class="col-md-3 mt-2">
+                                <label for="contractName" class="form-label">Tên Hợp đồng</label>
+                            </div>
+                            <div class="col-md-9 mt-2">
+                                <input type="text" class="form-control" th:field="*{contractName}" id="contractName" placeholder="Nhập tên hợp đồng" required>
+                            </div>
+
+                            <!-- Loại hợp đồng -->
+                            <div class="col-md-3 mt-2">
+                                <label for="contractType" class="form-label">Loại Hợp đồng</label>
+                            </div>
+                            <div class="col-md-9 mt-2">
+                                <input type="text" class="form-control" th:field="*{contractType}" id="contractType" placeholder="Ví dụ: Thử việc / Chính thức" required>
+                            </div>
+
+                            <!-- Lương -->
+                            <div class="col-md-3 mt-2">
+                                <label for="salary" class="form-label">Lương</label>
+                            </div>
+                            <div class="col-md-9 mt-2">
+                                <input type="number" class="form-control" th:field="*{salary}" id="salary" placeholder="Mức lương" required>
+                            </div>
+
+                            <!-- Ngày bắt đầu -->
+                            <div class="col-md-3 mt-2">
+                                <label for="startDate" class="form-label">Ngày bắt đầu</label>
+                            </div>
+                            <div class="col-md-9 mt-2">
+                                <input type="date" class="form-control" th:field="*{startDate}" id="startDate" required>
+                            </div>
+
+                            <!-- Ngày kết thúc -->
+                            <div class="col-md-3 mt-2">
+                                <label for="endDate" class="form-label">Ngày kết thúc</label>
+                            </div>
+                            <div class="col-md-9 mt-2">
+                                <input type="date" class="form-control" th:field="*{endDate}" id="endDate">
+                            </div>
+
+                            <!-- Nhân viên -->
+                            <div class="col-md-3 mt-2">
+                                <label for="employee" class="form-label">Nhân viên</label>
+                            </div>
+                            <div class="col-md-3 mt-2">
+
+                                <select id="employee" name="employeeId" class="form-control" required>
+                                    <option value="">-- Chọn nhân viên --</option>
+                                    <option th:each="e : ${employees}"
+                                            th:value="${e.id}"
+                                            th:text="${e.employeeName}">
+                                    </option>
+                                </select>
+                            </div>
+
+
+                            <!-- Submit -->
+                            <div class="container text-center mt-4">
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fas fa-save"></i> Lưu Hợp đồng
+                                </button>
+                                <a href="/contractlist" class="btn btn-secondary ms-2">
+                                    <i class="fas fa-arrow-left"></i> Quay lại
+                                </a>
+                            </div>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

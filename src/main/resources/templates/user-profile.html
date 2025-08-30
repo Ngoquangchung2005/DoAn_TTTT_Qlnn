@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html  xmlns:th="http://www.thymeleaf.org" th:replace="~{user-base::layout(~{::section})}">
+<head>
+  <meta charset="UTF-8">
+  <title>Insert title here</title>
+</head>
+<body>
+<section>
+
+  <div class="row mb-3">
+
+    <div class="col-md-6 offset-md-3 mt-3">
+
+      <div class="card">
+
+        <div class="card-body">
+
+          <div class="container text-center">
+            <img alt="image" src="img/default.png" style="height: 100px">
+            <h5 th:text="${employee.employeeName}"></h5>
+            <p><i th:text="${employee.designation}"></i></p>
+            <hr>
+          </div>
+
+          <table class="table">
+
+            <tbody>
+            <tr>
+              <th scope="row">1</th>
+              <td><b>Email</b></td>
+              <td th:text="${employee.email}">Otto</td>
+            </tr>
+            <tr>
+              <th scope="row">2</th>
+              <td><b>Giới tính</b></td>
+              <td th:text="${employee.gender}">Thornton</td>
+            </tr>
+            <tr>
+              <th scope="row">3</th>
+              <td ><b>Ngày sinh </b></td>
+              <td th:text="${employee.dateOfBirth}">Larry the Bird</td>
+            </tr>
+
+            <tr>
+              <th scope="row">4</th>
+              <td ><b>Số điện thoại </b></td>
+              <td th:text="${employee.mobileNumber}">Larry the Bird</td>
+            </tr>
+
+            <tr>
+              <th scope="row">5</th>
+              <td ><b>Phòng</b></td>
+              <td th:text="${employee.department}" >Larry the Bird</td>
+            </tr>
+
+            <tr>
+              <th scope="row">6</th>
+              <td ><b>Địa chỉ hiện tại</b></td>
+              <td th:text="${employee.currentAddress}">Larry the Bird</td>
+            </tr>
+
+            <tr>
+              <th scope="row">7</th>
+              <td ><b>Địa chỉ thường trú</b></td>
+              <td th:text="${employee.permanentAddress}">Larry the Bird</td>
+            </tr>
+
+            <tr>
+              <th scope="row">8</th>
+              <td ><b>Mức lương cơ bản</b></td>
+              <td th:text="${employee.salary}">Larry the Bird</td>
+            </tr>
+            </tbody>
+          </table>
+
+          <!-- Nút chỉnh sửa thông tin dùng JavaScript -->
+          <div class="text-center mt-3">
+            <a th:onclick="|userEdit(${employee.id})|" class="btn btn-primary">
+              Chỉnh sửa thông tin
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+<head>
+    <meta charset="UTF-8">
+    <title>Sửa lương nhân viên</title>
+</head>
+<body>
+<section class="container mt-5">
+    <h4 class="text-center">Sửa lương cho nhân viên</h4>
+    <hr>
+    <form th:action="@{/salary-edit}" method="post">
+        <input type="hidden" name="id" th:value="${salary.id}" />
+
+        <div class="mb-3">
+            <label for="employeeId" class="form-label">Chọn nhân viên</label>
+            <select class="form-select" name="employeeId" id="employeeId" required>
+                <option value="">-- Chọn nhân viên --</option>
+                <option th:each="e : ${employees}"
+                        th:value="${e.id}"
+                        th:text="${e.employeeName}"
+                        th:selected="${e.id == salary.employeeId}">
+                </option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="month" class="form-label">Tháng lương</label>
+            <input type="month" class="form-control" id="month" name="month"
+                   th:value="${salary.month}" required>
+        </div>
+
+
+        <div class="mb-3">
+            <label for="leaveDays" class="form-label">Số ngày nghỉ</label>
+            <input type="number" class="form-control" id="leaveDays" name="leaveDays" min="0" required
+                   th:value="${salary.leaveDays}" />
+        </div>
+
+        <div class="mb-3">
+            <label for="bonus" class="form-label">Lương thưởng (VND)</label>
+            <input type="number" class="form-control" id="bonus" name="bonus" min="0" required
+                   th:value="${salary.bonus}" />
+        </div>
+
+        <div class="mb-3">
+            <label for="totalSalary" class="form-label">Tổng Lương (VND)</label>
+            <input type="number" class="form-control" id="totalSalary" name="totalSalary" readonly
+                   th:value="${salary.totalSalary}" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Cập nhật lương</button>
+    </form>
+</section>
+
+</body>
+</html>

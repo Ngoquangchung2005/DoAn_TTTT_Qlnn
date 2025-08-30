@@ -1,0 +1,172 @@
+    <!DOCTYPE html>
+    <html xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+    <head>
+        <meta charset="UTF-8">
+        <title>Title</title>
+    </head>
+    <body>
+    <section>
+        <div class="row">
+            <div class="col-md-10 offset-md-1">
+                <div class="card mt-3">
+                    <div class="card-body">
+                        <h4 style="text-align: center;">Thêm Nhân Viên Mới</h4>
+                        <hr>
+                        <form th:action="@{/save-employee}" method="post">
+                            <div class="row">
+                                <div class="col-md-3 mt-2">
+                                    <label for="employeeName" class="form-label">Tên Nhân Viên</label>
+                                </div>
+                                <div class="col-md-9 mt-2">
+                                    <input type="text" class="form-control" name="employeeName" id="employeeName" placeholder="Nhập tên của bạn" required="required">
+                                </div>
+
+                                <div class="col-md-3 mt-2">
+                                    <label for="email" class="form-label">Email</label>
+                                </div>
+                                <div class="col-md-9 mt-2">
+                                    <input type="email" class="form-control" name="email" placeholder="Yourname@gmail" required="required">
+                                </div>
+
+                                <div class="col-md-3 mt-2">
+                                    <label for="gender" class="form-label">Giới Tính</label>
+                                </div>
+                                <div class="col-md-9 mt-2">
+                                    <input class="form-check-input" type="radio" name="gender" id="genderMale" value="M">Nam
+                                    <input class="form-check-input ms-4" type="radio" name="gender" id="genderFemale" value="F">Nữ
+                                </div>
+
+                                <div class="col-md-3 mt-2">
+                                    <label for="dateOfBirth" class="form-label">Ngày Sinh</label>
+                                </div>
+                                <div class="col-md-9 mt-2">
+                                    <input type="date" class="form-control" name="dateOfBirth" id="dateOfBirth" required="required">
+                                </div>
+
+                                <div class="col-md-3 mt-2">
+                                    <label for="joinDate" class="form-label">Ngày Tham Gia</label>
+                                </div>
+                                <div class="col-md-9 mt-2">
+                                    <input type="date" class="form-control" name="joinDate" id="joinDate" required="required">
+                                </div>
+
+                                <div class="col-md-3 mt-2">
+                                    <label for="mobileNumber" class="form-label">Số Điện Thoại</label>
+                                </div>
+                                <div class="col-md-9 mt-2">
+                                    <input type="number" class="form-control" name="mobileNumber" id="mobileNumber" placeholder="Số điện thoại của bạn" required="required">
+                                </div>
+
+                                <div class="col-md-3 mt-2">
+                                    <label for="indentificationNumber" class="form-label">Số Căn Cước</label>
+                                </div>
+                                <div class="col-md-9 mt-2">
+                                    <input type="number" class="form-control" name="indentificationNumber" id="indentificationNumber" placeholder="Số căn cước" required="required">
+                                </div>
+
+                                <div class="col-md-3 mt-2">
+                                    <label for="accountNumber" class="form-label">Số Tài Khoản</label>
+                                </div>
+                                <div class="col-md-9 mt-2">
+                                    <input type="number" class="form-control" name="accountNumber" id="accountNumber" placeholder="Số tài khoản" required="required">
+                                </div>
+
+                                <div class="col-md-3 mt-2">
+                                    <label for="department" class="form-label">Phòng</label>
+                                </div>
+                                <div class="col-md-9 mt-2">
+                                    <select class="form-select" id="department" name="department" onchange="updateDesignations()">
+                                        <option selected>Chọn Phòng</option>
+                                        <option value="Development">Development</option>
+                                        <option value="QA & Automation Testing">QA & Automation Testing</option>
+                                        <option value="Networking">Networking</option>
+                                        <option value="HR Team">HR Team</option>
+                                        <option value="Security">Security</option>
+                                        <option value="Sales & Marketing">Sales & Marketing</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-3 mt-2">
+                                    <label for="designation" class="form-label">Cụ Thể</label>
+                                </div>
+                                <div class="col-md-9 mt-2">
+                                    <select class="form-select" id="designation" name="designation">
+                                        <option selected>Chọn CV Cụ Thể</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-3 mt-2">
+                                    <label for="previousCompany" class="form-label">Tên CTY Trước</label>
+                                </div>
+                                <div class="col-md-9 mt-2">
+                                    <input class="form-control" type="text" name="previousCompany" id="previousCompany" placeholder="Tên Công Ty Cũ" autocomplete="off">
+                                </div>
+
+                                <div class="col-md-3 mt-2">
+                                    <label for="pfNumber" class="form-label">Mã số BHYT</label>
+                                </div>
+                                <div class="col-md-9 mt-2">
+                                    <input class="form-control" type="text" name="pfNumber" id="pfNumber" placeholder="Mã số BHYT" autocomplete="off">
+                                </div>
+
+                                <div class="col-md-3 mt-2">
+                                    <label for="salary" class="form-label">Lương</label>
+                                </div>
+                                <div class="col-md-9 mt-2">
+                                    <input class="form-control" type="number" name="salary" id="salary" placeholder="Mức lương cơ bản" autocomplete="off">
+                                </div>
+
+                                <div class="col-md-3 mt-2">
+                                    <label for="currentAddress" class="form-label">Địa Chỉ Hiện Tại</label>
+                                </div>
+                                <div class="col-md-9 mt-2">
+                                    <textarea class="form-control" name="currentAddress" id="currentAddress" placeholder="Địa Chỉ Hiện Tại" rows="2" style="width: 100%"></textarea>
+                                </div>
+
+                                <div class="col-md-3 mt-2">
+                                    <label for="permanentAddress" class="form-label">Đia Chỉ Thường Trú</label>
+                                </div>
+                                <div class="col-md-9 mt-2">
+                                    <textarea class="form-control" name="permanentAddress" id="permanentAddress" placeholder="Địa chỉ thường trú" rows="2" style="width: 100%"></textarea>
+                                </div>
+
+                                <div class="col-md-3 mt-2">
+                                    <label for="role" class="form-label">Vai Trò</label>
+                                </div>
+                                <div class="col-md-9 mt-2">
+                                    <select class="form-select" name="role" id="role" onchange="togglePasswordField()">
+                                        <option value="USER">User</option>
+                                        <option value="ADMIN">Admin</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-3 mt-2">
+                                    <label for="password" class="form-label">Mật Khẩu</label>
+                                </div>
+                                <div class="col-md-9 mt-2">
+                                    <input type="password" class="form-control" name="password" id="password" autocomplete="new-password" required>
+                                </div>
+
+                                <div class="col-md-3 mt-2">
+                                    <label class="form-check-label" for="active">Hoạt Động</label>
+                                </div>
+                                <div class="col-md-9 mt-2">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" name="active" id="active" checked>
+                                    </div>
+                                </div>
+
+                                <div class="container text-center mt-3">
+                                    <input type="submit" class="btn btn-success" value="Submit">
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    </body>
+    </html>

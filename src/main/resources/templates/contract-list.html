@@ -1,0 +1,57 @@
+
+
+<!DOCTYPE html>
+<html  xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+<head>
+    <meta charset="UTF-8">
+    <title>Insert title here</title>
+</head>
+<body>
+<section>
+    <h4 style="text-align: center;">Danh sách Hợp đồng</h4>
+    <hr>
+    <div class="container-fluid mt-3 table-tesponsive">
+        <a href="/contractform" class="btn btn-success">
+            <i class="fas fa-plus-circle"></i> Thêm hợp đồng
+        </a>
+
+
+        <table id="example" class="display nowrap" style="width:100%">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tên hợp đồng</th>
+                <th>Loại</th>
+                <th>Lương</th>
+                <th>Bắt đầu</th>
+                <th>Kết thúc</th>
+                <th>Nhân viên</th>
+                <th>Hành động</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="c : ${contracts}">
+                <td th:text="${c.id}"></td>
+                <td th:text="${c.contractName}"></td>
+                <td th:text="${c.contractType}"></td>
+                <td th:text="${c.salary}"></td>
+                <td th:text="${c.startDate}"></td>
+                <td th:text="${c.endDate}"></td>
+                <td th:text="${c.employee.employeeName}"></td>
+                <td>
+
+                    <a th:onclick="|editContract(${c.id})|" style="color: blue; cursor: pointer;" class="fa-solid fa-pen-to-square ms-2"></a>
+                    <i th:onclick="|deleteContractById(${c.id})|" style="color: red; cursor: pointer;" class="fas fa-trash ms-2"></i>
+                </td>
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+</body>
+</html>
