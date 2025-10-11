@@ -1,209 +1,186 @@
 <!DOCTYPE html>
-<html  xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
 <head>
     <meta charset="UTF-8">
-    <title>Insert title here</title>
+    <title>Dashboard</title>
 </head>
 <body>
 <section>
-    <h1></h1>
+    <div class="row mt-3">
 
-    <div class="row">
-
-
-        <div class="col-6 col-sm-2 mt-2">
-            <div class="card" style="cursor: pointer;">
+        <div class="col-lg-7">
+            <div class="card h-100">
                 <div class="card-body">
-                    <b>Development [<span th:text="${developmentCount}">0</span>]</b>
+                    <h5 class="card-title">Thống kê nhân sự theo phòng ban</h5>
+                    <div style="height: 350px;"> <canvas id="departmentChart"></canvas>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="col-6 col-sm-2 mt-2">
-            <div class="card" style="cursor: pointer;">
+        <div class="col-lg-5">
+            <div class="card mb-3">
                 <div class="card-body">
-                    <b>QA Testing [<span th:text="${qaCount}">0</span>]</b>
+                    <h5><i class="fas fa-birthday-cake text-danger"></i> Sinh nhật sắp tới</h5>
+                    <hr>
+                    <div th:if="${birthdays.isEmpty()}">
+                        <p class="text-muted">Không có sinh nhật nào sắp tới.</p>
+                    </div>
+                    <div th:each="emp : ${birthdays}" class="d-flex align-items-center mb-2">
+                        <img alt="img" src="/img/default.png" style="height: 35px; width: 35px; border-radius: 50%; margin-right: 15px;">
+                        <div>
+                            <b class="d-block" th:text="${emp.employeeName}">Employee Name</b>
+                            <span class="text-muted" th:text="${emp.dateOfBirth}">yyyy-MM-dd</span>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-
-        <div class="col-6 col-sm-2 mt-2">
-            <div class="card" style="cursor: pointer;">
-                <div class="card-body">
-                    <b>Networking [<span th:text="${networkCount}">0</span>]</b>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-sm-2 mt-2">
-            <div class="card" style="cursor: pointer;">
-                <div class="card-body">
-                    <b>HR Team [<span th:text="${hrCount}">0</span>]</b>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-sm-2 mt-2">
-            <div class="card" style="cursor: pointer;">
-                <div class="card-body">
-                    <b>Security [<span th:text="${securityCount}">0</span>]</b>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-sm-2 mt-2">
-            <div class="card" style="cursor: pointer;">
-                <div class="card-body">
-                    <b>Seals Market [<span th:text="${sealsCount}">0</span>]</b>
-                </div>
-            </div>
-        </div>
-
-
-    </div>
-
-    <div class="row">
-
-
-        <div class="col-6 col-sm-2 mt-2">
-            <div class="card" style="cursor: pointer;">
-                <div class="card-body bg-warning">
-                    <b>Pending [<span th:text="${pendingCount}">0</span>]</b>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-sm-2 mt-2">
-            <div class="card" style="cursor: pointer;">
-                <div class="card-body bg-success">
-                    <b style="color: white;">Approved [<span th:text="${approveCount}">0</span>]</b>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-sm-2 mt-2">
-            <div class="card" style="cursor: pointer;">
-                <div class="card-body bg-info">
-                    <b style="color: white;">Canceled [<span th:text="${canceledCount}">0</span>]</b>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-sm-2 mt-2">
-            <div class="card" style="cursor: pointer;">
-                <div class="card-body bg-danger">
-                    <b style="color: white;">Denied [<span th:text="${deniedCount}">0</span>]</b>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-sm-2 mt-2">
-            <div class="card" style="cursor: pointer;">
-                <div class="card-body bg-primary">
-                    <b style="color: white;">All [<span th:text="${allCount}">0</span>]</b>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-sm-2 mt-2">
-            <div class="card" style="cursor: pointer;">
-                <div class="card-body bg-secondary">
-                    <b style="color: white;">Remainder [<span th:text="${remainderCount}">0</span>]</b>
-                </div>
-            </div>
-        </div>
-
-
-    </div>
-    <!-- End Above Status -->
-
-
-    <div class="row mb-5">
-
-        <div class="col-md-8 mt-3">
 
             <div class="card">
                 <div class="card-body">
-                    <h5>Hoạt động gần đây</h5>
+                    <h5><i class="fas fa-file-signature text-warning"></i> Hợp đồng sắp hết hạn</h5>
                     <hr>
-                    <table  class="table" style="width:100%">
-                        <thead>
-                        <tr>
-                            <th>S.No</th>
-
-                            <th>Tiêu Đề</th>
-                            <th>Mô Tả</th>
-
-                            <th>Ngày Tháng</th>
-                            <th>Phê Duyệt</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr th:each="e,i : ${statusList}">
-                            <td th:text="${i.index + 1}">1</td>
-
-                            <td   th:text="${e.subject}">Application</td>
-                            <td   th:text="${e.text}">Hello Sir, I want 10 days leave because I am going for training.</td>
-                            <td   th:text="${e.addedDate}">2024-04-01</td>
-                            <td style="cursor: pointer">
-
-
-                                <span th:text="${e.status}"></span>
-
-                            </td>
-                        </tr>
-                        </tbody>
-                    </table>
+                    <div th:if="${expiredContracts == null or expiredContracts.isEmpty()}">
+                        <p class="text-muted">Không có hợp đồng nào sắp hết hạn.</p>
+                    </div>
+                    <div th:each="c : ${expiredContracts}" class="d-flex align-items-center mb-2">
+                        <i class="fas fa-file-alt fa-2x text-info" style="margin-right: 15px;"></i>
+                        <div>
+                            <b class="d-block" th:text="${c.employee.employeeName}">Tên Nhân viên</b>
+                            <span class="text-muted" th:text="'Hết hạn ngày: ' + ${c.endDate}">yyyy-MM-dd</span>
+                        </div>
+                    </div>
                 </div>
             </div>
-
         </div>
-
-        <div class="col-md-4 mt-3">
+    </div>
+    <div class="row mt-4">
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card bg-warning text-white h-100 shadow-sm">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="card-title" th:text="${pendingCount}">0</h5>
+                        <p class="card-text">Đang chờ duyệt</p>
+                    </div>
+                    <i class="fas fa-hourglass-half fa-3x opacity-50"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card bg-success text-white h-100 shadow-sm">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="card-title" th:text="${approveCount}">0</h5>
+                        <p class="card-text">Đã phê duyệt</p>
+                    </div>
+                    <i class="fas fa-check-circle fa-3x opacity-50"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card bg-danger text-white h-100 shadow-sm">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="card-title" th:text="${deniedCount}">0</h5>
+                        <p class="card-text">Đã từ chối</p>
+                    </div>
+                    <i class="fas fa-times-circle fa-3x opacity-50"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card bg-info text-white h-100 shadow-sm">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="card-title" th:text="${canceledCount}">0</h5>
+                        <p class="card-text">Đã hủy</p>
+                    </div>
+                    <i class="fas fa-ban fa-3x opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-4 mb-5">
+        <div class="col-12">
             <div class="card">
                 <div class="card-body">
-                    <h5>Sinh nhật sắp tới, kỷ niệm</h5>
+                    <h5><i class="fas fa-history"></i> Hoạt động gần đây của nhân viên</h5>
                     <hr>
-
-                    <div th:if="${birthdays.size() == 0}">
-                        <p>No upcoming birthdays.</p>
+                    <div class="table-responsive">
+                        <table class="table table-hover" style="width:100%">
+                            <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Nhân viên</th>
+                                <th>Tiêu đề</th>
+                                <th>Nội dung</th>
+                                <th>Ngày gửi</th>
+                                <th>Trạng thái</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="e,i : ${statusList}">
+                                <td th:text="${i.index + 1}">1</td>
+                                <td th:text="${e.empName}">Tên NV</td>
+                                <td th:text="${e.subject}">Application</td>
+                                <td class="text-truncate" style="max-width: 300px;" th:text="${e.text}" th:title="${e.text}">Hello Sir, I want 10 days leave...</td>
+                                <td th:text="${e.addedDate}">2024-04-01</td>
+                                <td>
+                                    <span th:text="${e.status}"
+                                          th:classappend="${e.status == 'PENDING' ? 'badge bg-warning' : (e.status == 'APPROVE' ? 'badge bg-success' : 'badge bg-danger')}"
+                                          class="badge">
+                                    </span>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
                     </div>
-
-                    <div th:each="emp : ${birthdays}" class="d-flex justify-content-around w-100 mt-2">
-                        <img alt="img" src="/img/default.png" style="height: 35px; width: 35px; border-radius: 50%">
-                        <b class="mt-1" th:text="${emp.employeeName}">Employee Name</b>
-                        <i class="fa-solid fa-cake-candles mt-1" style="color: red"></i>
-                        <span class="mt-1" th:text="${emp.dateOfBirth}">yyyy-MM-dd</span>
-                    </div>
-
-
                 </div>
             </div>
         </div>
-
     </div>
 
+    <script th:inline="javascript">
+        document.addEventListener("DOMContentLoaded", function() {
+            fetch('/api/department-stats')
+                .then(response => response.json())
+                .then(data => {
+                    const labels = Object.keys(data);
+                    const values = Object.values(data);
+                    const ctx = document.getElementById('departmentChart').getContext('2d');
 
+                    new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: labels,
+                            datasets: [{
+                                label: 'Số lượng nhân viên',
+                                data: values,
+                                backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                                borderColor: 'rgba(54, 162, 235, 1)',
+                                borderWidth: 1,
+                                borderRadius: 5
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    ticks: { stepSize: 1 }
+                                }
+                            },
+                            plugins: {
+                                legend: { display: false },
+                                title: { display: false } // Đã có tiêu đề ở card-title
+                            }
+                        }
+                    });
+                })
+                .catch(error => console.error('Lỗi khi lấy dữ liệu biểu đồ:', error));
+        });
+    </script>
 </section>
-
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

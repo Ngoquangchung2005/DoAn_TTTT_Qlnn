@@ -31,4 +31,12 @@ public class ContractService {
     public void deleteContract(int id) {
         contractRepo.deleteById(id);
     }
+    public List<Contract> getExpiringContracts() {
+        return contractRepo.findContractsExpiringSoon();
+    }
+
+    public List<Contract> getExpiredContracts() {
+        return contractRepo.findExpiredContracts();
+    }
+
 }

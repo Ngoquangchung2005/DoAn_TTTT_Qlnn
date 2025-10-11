@@ -1,27 +1,19 @@
 package com.company.internal_management.controller;
 
-import com.company.internal_management.model.Compose;
-import com.company.internal_management.model.CreatePost;
-import com.company.internal_management.model.Employee;
-import com.company.internal_management.model.Salary;
-import com.company.internal_management.repository.ComposeRepo;
-import com.company.internal_management.repository.CreatePostRepo;
-import com.company.internal_management.repository.EmployeeRepo;
-import com.company.internal_management.repository.SalaryRepo;
+import com.company.internal_management.model.*;
+import com.company.internal_management.repository.*;
 import com.company.internal_management.service.EmailService;
 import com.company.internal_management.service.HrService;
 import jakarta.servlet.http.HttpSession;
-import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import java.util.Map; // Thêm import này nếu chưa có
+import org.springframework.web.bind.annotation.ResponseBody;
 
-import javax.xml.crypto.Data;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 @Controller
@@ -43,6 +35,10 @@ public class HrController {
     @Autowired
     private SalaryRepo salaryRepo;
 
+    @Autowired
+    private ContractRepo contractRepo;
+
+
 
 
     public HrController(EmployeeRepo employeeRepo) {
@@ -55,6 +51,18 @@ public class HrController {
     }
 
 
+    @GetMapping("/api/department-stats")
+    @ResponseBody // để trả về JSON thay vì một trang HTML
+    public Map<String, Long> getDepartmentStats() {
+        Map<String, Long> departmentCounts = new HashMap<>();
+        departmentCounts.put("Development", employeeRepo.countByDepartment("Development"));
+        departmentCounts.put("QA Testing", employeeRepo.countByDepartment("QA Testing"));
+        departmentCounts.put("Networking", employeeRepo.countByDepartment("Networking"));
+        departmentCounts.put("HR Team", employeeRepo.countByDepartment("HR Team"));
+        departmentCounts.put("Security", employeeRepo.countByDepartment("Security"));
+        departmentCounts.put("Seals Market", employeeRepo.countByDepartment("Seals Market"));
+        return departmentCounts;
+    }
 
     @GetMapping("/forgot-password")
     public String forgotPasswordForm() {
@@ -174,7 +182,7 @@ public class HrController {
                     String designation = employeeRepo.findById(id).get().getDesignation();
                     k.setPosition(designation);
                 });
-        model.addAttribute("statusList", findAll);
+        model.addAttribute("statusList", findAll);//đưa dữ liệu sang view
 
 // Đếm theo phòng ban
         model.addAttribute("developmentCount", employeeRepo.countByDepartment("Development"));
@@ -198,7 +206,7 @@ public class HrController {
         List<Employee> upcomingBirthdays = allEmployees.stream()
                 .filter(e -> {
                     try {
-                        LocalDate birthday = LocalDate.parse(e.getDateOfBirth()); // dạng: yyyy-MM-dd
+                        LocalDate birthday = LocalDate.parse(e.getDateOfBirth());  // Chuyển chuỗi "yyyy-MM-dd" sang LocalDate
                         LocalDate today = LocalDate.now();
 
                         // so sánh ngày và tháng (bỏ qua năm)
@@ -211,6 +219,12 @@ public class HrController {
                 })
                 .toList();
 
+        // hợp đồng sắp hết hạn trong 7 ngay toi
+        List<Contract> expiringContracts = contractRepo.findContractsExpiringSoon();
+        // hợp đồng đã hết hạn
+        List<Contract> expiredContracts = contractRepo.findExpiredContracts();
+        model.addAttribute("expiringContracts", expiringContracts);
+        model.addAttribute("expiredContracts", expiredContracts);
         model.addAttribute("birthdays", upcomingBirthdays);
         return "dash-board";
 
@@ -279,6 +293,12 @@ public String status(Model model){
 
         createPost.setAddedDate(new Date().toString());
         CreatePost addPost=service.addPost(createPost);
+        return "redirect:/create-post";
+    }
+    // Xóa bài viết
+    @GetMapping("/delete-post/{id}")
+    public String deletePost(@PathVariable("id") int id) {
+        createPostRepo.deleteById(id);
         return "redirect:/create-post";
     }
 @PostMapping("/update-password")
@@ -394,6 +414,12 @@ public String updatePassword(@RequestParam("password") String password,@RequestP
                 }
             })
             .toList();
+
+// Lấy danh sách thông báo (CreatePost) để hiện cho user
+    List<CreatePost> announcements = createPostRepo.findAll();
+    model.addAttribute("announcements", announcements);
+
+
 
     model.addAttribute("birthdays", upcomingBirthdays);
         return "user-dash-board";

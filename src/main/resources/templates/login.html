@@ -1,83 +1,122 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Login</title>
-    <!-- Include Bootstrap Icons for the eye icon -->
+    <title>Login - HR Management</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
-    <!-- Font Awesome (BẮT BUỘC để hiện icon) -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
-          integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
-          crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <style type="text/css">
-        .login-card{
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1), 0 6px 20px rgba(0, 0, 0, 0.1);
+    <style>
+        body {
+            background: linear-gradient(-45deg, #0d6efd, #0dcaf0, #6610f2, #d63384);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .login-card {
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden; /* Quan trọng để bo tròn hình ảnh */
+            width: 100%;
+            max-width: 900px; /* Tăng độ rộng tối đa */
+        }
+
+        .login-image-section {
+            background: url('https://cdn.pixabay.com/photo/2018/01/20/07/19/tallest-3093955_1280.jpg') center center/cover no-repeat;
+            padding: 0;
+        }
+
+        .login-form-section {
+            padding: 3rem;
+        }
+
+        .btn-primary {
+            font-weight: 500;
+            padding: 0.75rem;
             border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(13, 110, 253, 0.4);
+        }
+
+        .form-control {
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
         }
     </style>
 </head>
-<body style="background-color: #d7dbdc">
-<div class="row mt-5">
-    <div class="col-md-4 offset-md-4 card login-card">
-        <div class="card-body">
+<body>
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-10 col-xl-9">
+            <div class="card login-card">
+                <div class="row g-0">
+                    <div class="col-md-6 d-none d-md-block login-image-section">
+                    </div>
+                    <div class="col-md-6 login-form-section">
+                        <div class="text-center mb-4">
+                            <img src="/img/login.png" alt="Login Icon" style="height: 50px">
+                            <h3 class="mt-3 fw-bold">Login</h3>
+                        </div>
 
-            <div class="container text-center">
-                <img src="img/login.png" alt="image" style="height: 55px" class="mt-3">
-                <h3 style="text-align: center">Login Here</h3>
-            </div>
-            <div class="alert alert-danger alert-dismissible fade show" role="alert" th:if="${error}">
-                <strong></strong> User Name and Password is invalid !!
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
-            <form th:action="@{/home}" method="post">
-                <div class="mt-3">
-                    <label for="username" class="form-label">Employee Id</label>
-                    <input type="text" name="username" id="username" class="form-control" required="required">
+                        <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                            Tên đăng nhập hoặc mật khẩu không hợp lệ!
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+
+                        <form th:action="@{/home}" method="post">
+                            <div class="mb-3">
+                                <label for="username" class="form-label">Employee ID</label>
+                                <input type="text" name="username" id="username" class="form-control" placeholder="ví dụ: HMP12" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <div class="position-relative">
+                                    <input type="password" name="password" id="password" class="form-control" placeholder="••••••••" required>
+                                    <i class="bi bi-eye-slash position-absolute" style="right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer;" onclick="togglePassword('password')"></i>
+                                </div>
+                            </div>
+
+                            <div class="d-grid mt-4">
+                                <button type="submit" class="btn btn-primary">Đăng Nhập</button>
+                            </div>
+
+                            <p class="text-center small mt-3">
+                                <a th:href="@{/forgot-password}" class="text-decoration-none">Quên mật khẩu?</a>
+                            </p>
+                        </form>
+                        <hr>
+                        <div class="text-center text-muted small mb-2">Hoặc đăng nhập với</div>
+                        <div class="d-flex justify-content-center" style="font-size: 25px;">
+                            <a href="#" class="text-primary mx-2"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="text-danger mx-2"><i class="fab fa-google"></i></a>
+                            <a href="#" class="text-dark mx-2"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
                 </div>
-
-                <div class="mt-3 position-relative">
-                    <label for="password" class="form-label">Password</label>
-                    <input type="password" name="password" id="password" class="form-control" required="required">
-                    <i class="bi bi-eye-slash position-absolute" style="right: 10px; top: 70%; transform: translateY(-50%); cursor: pointer;" onclick="togglePassword('password')"></i>
-                </div>
-
-                <div class="container text-center mt-3 mb-3">
-                    <input type="submit" value="Login" class="btn btn-primary">
-                </div>
-
-                <p style="text-align: center">Don't have an account ? <a th:href="@{/forgot-password}">Forget Password</a></p>
-            </form>
-
-            <hr>
-
-            <!-- SOCIAL ICONS -->
-            <div style="font-size: 25px; cursor: pointer;" class="container text-center mb-3">
-                <i style="color: blue;" class="fa-brands fa-facebook"></i>
-                <i style="color: red;" class="fa-brands fa-google"></i>
-                <i class="fa-brands fa-github"></i>
-                <i style="color: red;" class="fa-brands fa-apple"></i>
-                <i style="color: #FF00BF;" class="fa-brands fa-instagram"></i>
             </div>
-
         </div>
     </div>
 </div>
 
-<!-- Bootstrap JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
-        crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
-        crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.min.js"
-        integrity="sha384-7qAoOXltbVP82dhxHAUje59V5r2YsVfBafyUDxEdApLPmcdhBPg1DKg1ERo0BZlK"
-        crossorigin="anonymous"></script>
-
-<!-- JavaScript for toggling password visibility -->
 <script>
     function togglePassword(id) {
         const passwordInput = document.getElementById(id);

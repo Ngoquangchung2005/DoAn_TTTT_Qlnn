@@ -49,15 +49,6 @@ public class ContractController {
 
 
 
-//    // Hiển thị form sửa
-//    @GetMapping("/contractedit/{id}")
-//    public String editContract(@PathVariable int id, Model model) {
-//        Contract contract = contractRepo.findById(id)
-//                .orElseThrow(() -> new IllegalArgumentException("Invalid contract Id:" + id));
-//        model.addAttribute("contract", contract);
-//        model.addAttribute("employees", employeeRepo.findAll());
-//        return "contractform";
-//    }
 
     //Xóa đúng
     @GetMapping("/deleteContract-byId")

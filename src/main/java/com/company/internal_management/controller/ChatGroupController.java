@@ -47,6 +47,7 @@ public class ChatGroupController {
         List<Map<String, Object>> result = new ArrayList<>();
         for (ChatGroup m : messages) {
             Map<String, Object> item = new HashMap<>();
+            item.put("senderId", m.getSenderId());
             item.put("name", m.getSenderName());
             item.put("role", m.getSenderRole());
             item.put("message", m.getMessage());

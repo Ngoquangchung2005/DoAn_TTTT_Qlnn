@@ -25,8 +25,8 @@ function updateDesignations() {
     options.forEach(function(designationValue) {
         const option = document.createElement("option");
         option.value = designationValue;
-        option.text = designationValue;
-        designation.appendChild(option);
+        option.text = designationValue; // nội dung hiển thị trên giao diện
+        designation.appendChild(option); // gắn vào thẻ select
     });
 
     // Add default option at the top
@@ -170,28 +170,43 @@ function approved(id,type) {
 }
 
 
-    function loadMessages() {
-        $.get("/api/group-chat/load-messages", function(data) {
+function loadMessages() {
+    // Lấy ID của người dùng hiện tại từ session (được truyền từ base.html/user-base.html)
+    const currentUserId = window.currentUserId;
 
-            let container = $("#chat-container");
-        container.empty();
+    $.get("/api/group-chat/load-messages", function(data) {
+        let container = $("#chat-container");
+        container.empty(); // Xóa tin nhắn cũ trước khi tải lại
+
         data.forEach(msg => {
-            const isAdmin = msg.role === 'ADMIN';
-            const align = isAdmin ? 'right' : 'left';
-            const bg = isAdmin ? '#007bff' : '#e0e0e0';
-            const color = isAdmin ? 'white' : 'black';
+            // Xác định tin nhắn là gửi đi (sent) hay nhận được (received)
+            const messageType = msg.senderId === currentUserId ? 'sent' : 'received';
 
-            container.append(`
-                <div style="text-align: ${align}; margin-bottom: 10px;">
-                    <div style="display: inline-block; background-color: ${bg}; color: ${color}; padding: 10px; border-radius: 10px; max-width: 75%;">
-                        <strong>${msg.name}</strong><br/>
-                        ${msg.message}
-                        <div style="font-size: 10px; color: gray; text-align: ${align};">${msg.timestamp}</div>
+            // Format lại timestamp cho dễ đọc
+            const timestamp = new Date(msg.timestamp).toLocaleString('vi-VN', {
+                hour: '2-digit',
+                minute: '2-digit',
+                day: '2-digit',
+                month: '2-digit'
+            });
+
+            const messageHtml = `
+                <div class="chat-message ${messageType}">
+                    <div>
+                        <div class="message-bubble">
+                            ${messageType === 'received' ? `<strong>${msg.name}</strong><br>` : ''}
+                            ${msg.message}
+                        </div>
+                        <div class="message-info">
+                            <span>${timestamp}</span>
+                        </div>
                     </div>
                 </div>
-            `);
+            `;
+            container.append(messageHtml);
         });
 
+        // Tự động cuộn xuống tin nhắn mới nhất
         container.scrollTop(container[0].scrollHeight);
     });
 }

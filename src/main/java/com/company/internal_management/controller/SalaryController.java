@@ -47,7 +47,7 @@ public class SalaryController {
         if (optional.isPresent()) {
             Employee employee = optional.get();
             double baseSalary = employee.getSalary();
-            double penaltyPerDay = 1;
+            double penaltyPerDay = 100;
             double totalSalary = baseSalary - (leaveDays * penaltyPerDay) + bonus;
 
             Salary salary = new Salary();
@@ -100,7 +100,7 @@ public class SalaryController {
         Employee employee = employeeRepo.findById(employeeId)
                 .orElseThrow(() -> new RuntimeException("Không tìm thấy nhân viên"));
         double baseSalary = employee.getSalary();
-        double penaltyPerDay = 1;
+        double penaltyPerDay = 100;
         double totalSalary = baseSalary - (leaveDays * penaltyPerDay) + bonus;
 
         Salary salary = salaryRepo.findById(id)

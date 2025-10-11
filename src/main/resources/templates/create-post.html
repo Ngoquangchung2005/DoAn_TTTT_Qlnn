@@ -47,6 +47,13 @@
                     <dl th:each="e : ${post}">
                         <dt><span th:text="${e.title}"></span> <small style=""  th:text="${e.addedDate}"></small></dt>
                         <dd th:text="${e.comment}"></dd>
+                        <!-- Nút xóa -->
+                        <a th:href="@{'/delete-post/' + ${e.id}}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Bạn có chắc chắn muốn xóa bài viết này không?')">
+                            Xóa
+                        </a>
+                        <hr>
                     </dl></div>
             </div>
         </div>
