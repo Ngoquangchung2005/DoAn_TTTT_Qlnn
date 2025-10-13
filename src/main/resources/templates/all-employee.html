@@ -1,67 +1,75 @@
 <!DOCTYPE html>
-    <html  xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
 <head>
     <meta charset="UTF-8">
-    <title>Insert title here</title>
+    <title>Danh Sách Nhân Viên</title>
 </head>
 <body>
 <section>
-    <h4 style="text-align: center;">Danh Sách Nhân Viên</h4>
-    <hr>
-    <div class="container-fluid mt-3 table-tesponsive">
+    <div class="container-fluid">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="fw-bold">Danh Sách Nhân Viên</h3>
+            <a th:href="@{/add-employee}" class="btn btn-primary">
+                <i class="fas fa-plus-circle me-2"></i>Thêm Nhân Viên Mới
+            </a>
+        </div>
 
-
-        <table id="example" class="display nowrap" style="width:100%">
-            <thead>
-            <tr>
-                <th>EMP ID</th>
-                <th>Tên Nhân Viên</th>
-                <th>Email</th>
-                <th>Giới Tính</th>
-                <th>Ngày Sinh</th>
-                <th>Ngày Tham Gia</th>
-                <th>Số Điện Thoại</th>
-                <th>Mã CCCD</th>
-                <th>Số Tài Khoản</th>
-                <th>Phòng</th>
-                <th>Công Ty Cũ</th>
-                <th>Mã BHYT</th>
-                <th>Lương</th>
-                <th>Địa Chỉ Hiện Tại</th>
-                <th>Địa Chỉ Thường Trú</th>
-                <th>Active</th>
-                <th>Action</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr th:each="e : ${allEmployee}">
-                <td th:text="'HMP'+${e.id}">1</td>
-                <td th:text="${e.employeeName}">NgoQuangChung</td>
-                <td th:text="${e.email}">your@example.com</td>
-                <td th:text="${e.gender}">Male</td>
-                <td th:text="${e.dateOfBirth}">1990/02/15</td>
-                <td th:text="${e.joinDate}">2023/05/10</td>
-                <td th:text="${e.mobileNumber}">9876543210</td>
-                <td th:text="${e.indentificationNumber}">1234-5678-9101</td>
-                <td th:text="${e.accountNumber}">0987654321</td>
-                <td th:text="${e.department}">Development</td>
-                <td th:text="${e.previousCompany}">TCS</td>
-                <td th:text="${e.pfNumber}">12333444</td>
-                <td th:text="${e.salary}">₹50,000</td>
-                <td th:text="${e.currentAddress}">123 Vinh Hien</td>
-                <td th:text="${e.permanentAddress}">456 Ha Noi</td>
-                <td th:text="${e.active}">Yes</td>
-                <td>
-                    <a th:onclick="|editRecord(${e.id})|" style="color: blue; cursor: pointer;" class="fa-solid fa-pen-to-square ms-2"></a>
-                    <i th:onclick="|deleteRecordById(${e.id})|" style="color: red; cursor: pointer;" class="fas fa-trash ms-2"></i>
-                </td>
-            </tr>
-            </tbody>
-        </table>
-
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table id="example" class="table table-hover" style="width:100%">
+                        <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Tên Nhân Viên</th>
+                            <th>Email & SĐT</th>
+                            <th>Phòng ban</th>
+                            <th>Chức vụ</th>
+                            <th>Ngày tham gia</th>
+                            <th>Trạng thái</th>
+                            <th class="text-center">Hành động</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="e : ${allEmployee}">
+                            <td th:text="'HMP'+${e.id}">HMP1</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <img src="/img/default.png" class="rounded-circle me-3" style="width: 40px; height: 40px;" alt="Avatar">
+                                    <div>
+                                        <b class="d-block" th:text="${e.employeeName}">Ngo Quang Chung</b>
+                                        <small class="text-muted" th:text="${e.gender == 'M' ? 'Nam' : 'Nữ'}"></small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div th:text="${e.email}">your@example.com</div>
+                                <small class="text-muted" th:text="${e.mobileNumber}">9876543210</small>
+                            </td>
+                            <td th:text="${e.department}">Development</td>
+                            <td th:text="${e.designation}">Software Engineer</td>
+                            <td th:text="${e.joinDate}">2023/05/10</td>
+                            <td>
+                                    <span th:text="${e.active} ? 'Hoạt động' : 'Đã nghỉ'"
+                                          th:classappend="${e.active} ? 'badge bg-success' : 'badge bg-danger'"
+                                          class="badge">
+                                    </span>
+                            </td>
+                            <td class="text-center">
+                                <a th:onclick="|editRecord(${e.id})|" class="btn btn-sm btn-outline-primary me-1" title="Chỉnh sửa">
+                                    <i class="fas fa-pen-to-square"></i>
+                                </a>
+                                <a th:onclick="|deleteRecordById(${e.id})|" class="btn btn-sm btn-outline-danger" title="Xóa">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
     </div>
-
 </section>
-
 </body>
 </html>

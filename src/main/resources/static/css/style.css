@@ -1,27 +1,88 @@
-/*.sidebar{*/
-/*    height: 100vh;*/
-/*    top: 60px;*/
-/*    position: relative;*/
-/*    left: 0;*/
-/*    !* background-color: #f2f3f4; *!*/
-/*    z-index: 100;*/
-/*    overflow-y: auto;*/
-/*}*/
+/* src/main/resources/static/css/style.css */
 
-/*.sidebar a{*/
-/*    padding: 10px 15px;*/
-/*    text-decoration: none;*/
-/*    display: block;*/
-/*    color: #333;*/
-/*    font-weight: 600;*/
-/*}*/
+/* --- Biến màu và Font chữ --- */
+:root {
+    --primary-color: #4a90e2; /* Màu xanh dương chủ đạo */
+    --secondary-color: #f5f7fa; /* Màu nền nhẹ */
+    --text-color: #333;
+    --heading-color: #1a253c;
+    --sidebar-bg: #2c3e50;
+    --sidebar-text: #ecf0f1;
+    --sidebar-active: #3498db;
+    --navbar-bg: #ffffff;
+    --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --border-radius: 8px;
+}
 
-/*.sidebar a span{*/
-/*    padding-left: 10px;*/
-/*}*/
+body {
+    background-color: var(--secondary-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-color);
+}
 
-/*.sidebar a:hover{*/
-/*    background-color: #ddd;*/
-/*}*/
+/* --- Thẻ Card chung --- */
+.card {
+    border: none;
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-shadow);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.card-header, .card-footer {
+    background-color: #fff;
+    border-bottom: 1px solid #e9ecef;
+}
+
+/* --- Bảng (Table) --- */
+.table {
+    border-collapse: separate;
+    border-spacing: 0 8px;
+}
+
+.table thead th {
+    border: none !important;
+    color: #888;
+    font-weight: 600;
+}
+
+.table tbody tr {
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    border-radius: var(--border-radius);
+}
+.table tbody td {
+    border-top: 1px solid #f1f1f1;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f8f9fa;
+    transform: scale(1.02);
+    transition: transform 0.2s;
+}
 
 
+/* --- Nút Bấm (Button) --- */
+.btn-primary {
+    background-color: var(--primary-color);
+    border: none;
+    transition: background-color 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #357ABD;
+}
+
+/* --- Form --- */
+.form-control, .form-select {
+    border-radius: var(--border-radius);
+}
+
+.form-control:focus, .form-select:focus {
+    box-shadow: 0 0 0 0.25rem rgba(74, 144, 226, 0.25);
+    border-color: var(--primary-color);
+}

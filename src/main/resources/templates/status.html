@@ -1,52 +1,74 @@
 <!DOCTYPE html>
-<html  xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
 <head>
     <meta charset="UTF-8">
-    <title>Insert title here</title>
+    <title>Yêu cầu từ Nhân viên</title>
 </head>
 <body>
 <section>
+    <div class="container-fluid">
+        <div class="mb-4">
+            <h3 class="fw-bold">Yêu cầu từ Nhân viên</h3>
+            <p class="text-muted">Xem và xử lý các yêu cầu được gửi từ nhân viên.</p>
+        </div>
 
-    <div class="container mt-5">
-        <table id="example" class="display nowrap" style="width:100%">
-            <thead>
-            <tr>
-                <th>S.No</th>
-                <th>Tên</th>
-                <th>Vị Trí</th>
-                <th>Tiêu Đề</th>
-                <th>Mô Tả</th>
-
-                <th>Ngày</th>
-                <th>Phê Duyêt</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr th:each="e : ${statusList}">
-                <td th:text="${e.id}">1</td>
-                <td th:text="${e.empName}">Quang Chung</td>
-                <td  th:text="${e.position}">System Architect</td>
-                <td   th:text="${e.subject}">Application</td>
-                <td   th:text="${e.text}">Tôi muốn thăng chức</td>
-                <td   th:text="${e.addedDate}">2024-04-01</td>
-                <td style="cursor: pointer">
-                <span th:if="${e.status == 'PENDING'}">
-                <i th:onclick="|approved(${e.id}, 'APPROVE')|" style="color: green" class="fas fa-check-circle" title="Approved"></i>
-                <i th:onclick="|approved(${e.id}, 'DENIED')|"  style="color: red" class="fas fa-times-circle" title="Reject"></i>
-                <i th:onclick="|approved(${e.id}, 'CANCElED')|"  style="color: #f1c40f" class="fas fa-ban" title="Canceled"></i>
-                </span>
-
-                    <span th:unless="${e.status == 'PENDING'}">
-                    <span th:text="${e.status}"></span>
-                 </span>
-                </td>
-            </tr>
-            </tbody>
-        </table>
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table id="example" class="table table-hover" style="width:100%">
+                        <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>Nhân viên</th>
+                            <th>Yêu cầu</th>
+                            <th>Ngày gửi</th>
+                            <th class="text-center">Trạng thái</th>
+                            <th class="text-center">Hành động</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="e : ${statusList}">
+                            <td th:text="${e.id}">1</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <img src="/img/default.png" class="rounded-circle me-3" style="width: 40px; height: 40px;" alt="Avatar">
+                                    <div>
+                                        <b class="d-block" th:text="${e.empName}">Quang Chung</b>
+                                        <small class="text-muted" th:text="${e.position}">System Architect</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <b th:text="${e.subject}">Tiêu đề yêu cầu</b>
+                                <p class="mb-0 text-muted text-truncate" style="max-width: 300px;" th:text="${e.text}" th:title="${e.text}">Nội dung chi tiết của yêu cầu...</p>
+                            </td>
+                            <td th:text="${#strings.substringBefore(e.addedDate, ' GMT')}">2024-04-01</td>
+                            <td class="text-center">
+                                    <span th:text="${e.status}"
+                                          th:classappend="${e.status == 'PENDING' ? 'badge bg-warning' : (e.status == 'APPROVE' ? 'badge bg-success' : (e.status == 'DENIED' ? 'badge bg-danger' : 'badge bg-secondary'))}"
+                                          class="badge">
+                                    </span>
+                            </td>
+                            <td class="text-center">
+                                <div th:if="${e.status == 'PENDING'}" class="dropdown">
+                                    <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        Hành động
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item text-success" th:onclick="|approved(${e.id}, 'APPROVE')|"><i class="fas fa-check-circle me-2"></i>Phê duyệt</a></li>
+                                        <li><a class="dropdown-item text-danger" th:onclick="|approved(${e.id}, 'DENIED')|"><i class="fas fa-times-circle me-2"></i>Từ chối</a></li>
+                                        <li><a class="dropdown-item text-warning" th:onclick="|approved(${e.id}, 'CANCELED')|"><i class="fas fa-ban me-2"></i>Hủy bỏ</a></li>
+                                    </ul>
+                                </div>
+                                <span th:unless="${e.status == 'PENDING'}">—</span>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
     </div>
-
-
 </section>
-
 </body>
 </html>

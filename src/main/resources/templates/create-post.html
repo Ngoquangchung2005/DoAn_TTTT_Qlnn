@@ -1,66 +1,76 @@
 <!DOCTYPE html>
-<html  xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
 <head>
     <meta charset="UTF-8">
-    <title>Insert title here</title>
+    <title>Tạo Thông báo</title>
 </head>
 <body>
 <section>
-    <h4 style="text-align: center;" class="mt-3">Tạo bài viết và chia sẻ</h4>
-    <hr>
-    <div class="row">
+    <div class="container-fluid">
+        <!-- TIÊU ĐỀ TRANG -->
+        <div class="mb-4">
+            <h3 class="fw-bold">Tạo và Quản lý Thông báo</h3>
+            <p class="text-muted">Soạn thảo và đăng các thông báo nội bộ cho toàn thể nhân viên.</p>
+        </div>
 
-        <div class="col-md-8 offset-2">
+        <div class="row">
+            <!-- CỘT TẠO BÀI VIẾT -->
+            <div class="col-lg-5">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0"><i class="fas fa-edit me-2"></i>Soạn thông báo mới</h5>
+                    </div>
+                    <div class="card-body">
+                        <form th:action="@{/save-post}" method="post">
+                            <div class="mb-3">
+                                <label for="title" class="form-label">Tiêu đề</label>
+                                <input type="text" name="title" id="title" class="form-control" placeholder="Nhập tiêu đề thông báo" required>
+                            </div>
 
-            <div class="card">
-                <div class="card-body">
+                            <div class="mb-3">
+                                <label for="comment" class="form-label">Nội dung</label>
+                                <textarea rows="8" name="comment" id="comment" class="form-control" placeholder="Nhập nội dung chi tiết..." required></textarea>
+                            </div>
 
-                    <form th:action="@{/save-post}" method="post">
-
-                        <div class="mt-3">
-                            <label for="title" class="form-label">Nhập tiêu đề</label>
-                            <input type="text" name="title" class="form-control" required="required">
-                        </div>
-
-                        <div class="mt-3">
-                            <label for="comment" class="form-label">Nhập nội dung</label>
-                            <textarea rows="5" cols="" name="comment" style="width: 100%" required="required"></textarea>
-                        </div>
-
-
-                        <div class="mt-3 container text-center">
-                            <input type="submit" value="Đăng" class="btn btn-primary">
-                        </div>
-
-                    </form>
-
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane me-2"></i>Đăng Thông báo
+                                </button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
-
-
             </div>
 
-        </div>
-
-        <div class="container mt-3 mb-3">
-            <div class="card">
-                <div class="card-body">
-                    <dl th:each="e : ${post}">
-                        <dt><span th:text="${e.title}"></span> <small style=""  th:text="${e.addedDate}"></small></dt>
-                        <dd th:text="${e.comment}"></dd>
-                        <!-- Nút xóa -->
-                        <a th:href="@{'/delete-post/' + ${e.id}}"
-                           class="btn btn-danger btn-sm"
-                           onclick="return confirm('Bạn có chắc chắn muốn xóa bài viết này không?')">
-                            Xóa
-                        </a>
-                        <hr>
-                    </dl></div>
+            <!-- CỘT DANH SÁCH BÀI VIẾT -->
+            <div class="col-lg-7">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0"><i class="fas fa-list-alt me-2"></i>Các thông báo đã đăng</h5>
+                    </div>
+                    <div class="card-body" style="max-height: 600px; overflow-y: auto;">
+                        <div th:if="${post.isEmpty()}">
+                            <p class="text-center text-muted mt-3">Chưa có thông báo nào được đăng.</p>
+                        </div>
+                        <div th:each="p : ${post}" class="border-bottom pb-3 mb-3">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h6 class="fw-bold mb-1" th:text="${p.title}">Tiêu đề thông báo</h6>
+                                    <small class="text-muted" th:text="${#strings.substringBefore(p.addedDate, ' GMT')}"></small>
+                                </div>
+                                <a th:href="@{'/delete-post/' + ${p.id}}"
+                                   class="btn btn-sm btn-outline-danger"
+                                   onclick="return confirm('Bạn có chắc chắn muốn xóa thông báo này không?')">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </div>
+                            <p class="mt-2 mb-0" th:text="${p.comment}">Nội dung chi tiết của thông báo...</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-
     </div>
-
 </section>
-
 </body>
 </html>

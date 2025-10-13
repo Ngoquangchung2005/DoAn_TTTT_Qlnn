@@ -2,93 +2,83 @@
 <html xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
 <head>
     <meta charset="UTF-8">
-    <title>Thêm Hợp đồng</title>
+    <title>Chỉnh sửa Hợp đồng</title>
 </head>
 <body>
 <section>
-    <div class="row">
-        <div class="col-md-8 offset-md-2">
-            <div class="card mt-3">
-                <div class="card-body">
-                    <h4 class="text-center text-primary">Thêm Hợp đồng Mới</h4>
-                    <hr>
-                    <form th:action="@{/contract-edit}" th:object="${contract}" method="post">
-                        <input type="hidden" th:field="*{id}"/>
-                        <div class="row">
+    <div class="container-fluid">
+        <div class="mb-4">
+            <h3 class="fw-bold">Chỉnh sửa Hợp đồng</h3>
+            <p class="text-muted">Cập nhật các thông tin chi tiết của hợp đồng dưới đây.</p>
+        </div>
 
-                            <!-- Tên hợp đồng -->
-                            <div class="col-md-3 mt-2">
-                                <label for="contractName" class="form-label">Tên Hợp đồng</label>
-                            </div>
-                            <div class="col-md-9 mt-2">
-                                <input type="text" class="form-control" th:field="*{contractName}" id="contractName" placeholder="Nhập tên hợp đồng" required>
-                            </div>
+        <div class="row">
+            <div class="col-lg-10 offset-lg-1">
+                <div class="card">
+                    <div class="card-body p-4">
+                        <form th:action="@{/contract-edit}" th:object="${contract}" method="post">
+                            <input type="hidden" th:field="*{id}"/>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="contractName" class="form-label">Tên Hợp đồng</label>
+                                        <input type="text" class="form-control" th:field="*{contractName}" id="contractName" required>
+                                    </div>
 
-                            <!-- Loại hợp đồng -->
-                            <div class="col-md-3 mt-2">
-                                <label for="contractType" class="form-label">Loại Hợp đồng</label>
-                            </div>
-                            <div class="col-md-9 mt-2">
-                                <input type="text" class="form-control" th:field="*{contractType}" id="contractType" placeholder="Ví dụ: Thử việc / Chính thức" required>
-                            </div>
+                                    <div class="mb-3">
+                                        <label for="contractType" class="form-label">Loại Hợp đồng</label>
+                                        <select class="form-select" th:field="*{contractType}" id="contractType" required>
+                                            <option value="">-- Chọn loại hợp đồng --</option>
+                                            <option value="Thử việc">Thử việc</option>
+                                            <option value="Chính thức">Chính thức</option>
+                                            <option value="Thời vụ">Thời vụ</option>
+                                            <option value="Cộng tác viên">Cộng tác viên</option>
+                                        </select>
+                                    </div>
 
-                            <!-- Lương -->
-                            <div class="col-md-3 mt-2">
-                                <label for="salary" class="form-label">Lương</label>
-                            </div>
-                            <div class="col-md-9 mt-2">
-                                <input type="number" class="form-control" th:field="*{salary}" id="salary" placeholder="Mức lương" required>
-                            </div>
+                                    <div class="mb-3">
+                                        <label for="salary" class="form-label">Lương (VND)</label>
+                                        <input type="number" class="form-control" th:field="*{salary}" id="salary" required>
+                                    </div>
+                                </div>
 
-                            <!-- Ngày bắt đầu -->
-                            <div class="col-md-3 mt-2">
-                                <label for="startDate" class="form-label">Ngày bắt đầu</label>
-                            </div>
-                            <div class="col-md-9 mt-2">
-                                <input type="date" class="form-control" th:field="*{startDate}" id="startDate" required>
-                            </div>
-
-                            <!-- Ngày kết thúc -->
-                            <div class="col-md-3 mt-2">
-                                <label for="endDate" class="form-label">Ngày kết thúc</label>
-                            </div>
-                            <div class="col-md-9 mt-2">
-                                <input type="date" class="form-control" th:field="*{endDate}" id="endDate">
-                            </div>
-
-                            <!-- Nhân viên -->
-                            <div class="col-md-3 mt-2">
-                                <label for="employee" class="form-label">Nhân viên</label>
-                            </div>
-                            <div class="col-md-3 mt-2">
-
-                                <select id="employee" name="employeeId" class="form-control" required>
-                                    <option value="">-- Chọn nhân viên --</option>
-                                    <option th:each="e : ${employees}"
-                                            th:value="${e.id}"
-                                            th:text="${e.employeeName}">
-                                    </option>
-                                </select>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="employee" class="form-label">Nhân viên</label>
+                                        <select id="employee" name="employeeId" class="form-select" required>
+                                            <option value="">-- Chọn nhân viên --</option>
+                                            <option th:each="e : ${employees}"
+                                                    th:value="${e.id}"
+                                                    th:text="${e.employeeName} + ' (ID: ' + ${e.id} + ')'"
+                                                    th:selected="${contract.employee != null and e.id == contract.employee.id}">
+                                            </option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="startDate" class="form-label">Ngày bắt đầu</label>
+                                        <input type="date" class="form-control" th:field="*{startDate}" id="startDate" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="endDate" class="form-label">Ngày kết thúc</label>
+                                        <input type="date" class="form-control" th:field="*{endDate}" id="endDate">
+                                    </div>
+                                </div>
                             </div>
 
-
-                            <!-- Submit -->
-                            <div class="container text-center mt-4">
-                                <button type="submit" class="btn btn-success">
-                                    <i class="fas fa-save"></i> Lưu Hợp đồng
-                                </button>
-                                <a href="/contractlist" class="btn btn-secondary ms-2">
-                                    <i class="fas fa-arrow-left"></i> Quay lại
+                            <div class="text-end mt-4">
+                                <a th:href="@{/contractlist}" class="btn btn-secondary me-2">
+                                    <i class="fas fa-times me-2"></i>Hủy
                                 </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save me-2"></i>Lưu Thay đổi
+                                </button>
                             </div>
-
-                        </div>
-                    </form>
+                        </form>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </section>
-
 </body>
 </html>

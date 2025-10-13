@@ -1,57 +1,87 @@
-
-
 <!DOCTYPE html>
-<html  xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
 <head>
     <meta charset="UTF-8">
-    <title>Insert title here</title>
+    <title>Danh sách Hợp đồng</title>
 </head>
 <body>
 <section>
-    <h4 style="text-align: center;">Danh sách Hợp đồng</h4>
-    <hr>
-    <div class="container-fluid mt-3 table-tesponsive">
-        <a href="/contractform" class="btn btn-success">
-            <i class="fas fa-plus-circle"></i> Thêm hợp đồng
-        </a>
+    <div class="container-fluid">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="fw-bold">Quản lý Hợp đồng</h3>
+            <a href="/contractform" class="btn btn-primary">
+                <i class="fas fa-plus-circle me-2"></i>Thêm Hợp đồng Mới
+            </a>
+        </div>
 
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table id="example" class="table table-hover" style="width:100%">
+                        <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Tên Hợp đồng</th>
+                            <th>Nhân viên</th>
+                            <th>Loại</th>
+                            <th>Lương (VND)</th>
+                            <th>Thời hạn</th>
+                            <th class="text-center">Trạng thái</th>
+                            <th class="text-center">Hành động</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="c : ${contracts}" th:with="endDate=${#dates.createNow()}">
+                            <script th:inline="javascript">
+                                var endDateStr = /*[[${c.endDate}]]*/ '2025-12-31';
+                                var endDate = new Date(endDateStr);
+                                var today = new Date();
+                                var sevenDaysFromNow = new Date();
+                                sevenDaysFromNow.setDate(today.getDate() + 7);
 
-        <table id="example" class="display nowrap" style="width:100%">
-            <thead>
-            <tr>
-                <th>ID</th>
-                <th>Tên hợp đồng</th>
-                <th>Loại</th>
-                <th>Lương</th>
-                <th>Bắt đầu</th>
-                <th>Kết thúc</th>
-                <th>Nhân viên</th>
-                <th>Hành động</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr th:each="c : ${contracts}">
-                <td th:text="${c.id}"></td>
-                <td th:text="${c.contractName}"></td>
-                <td th:text="${c.contractType}"></td>
-                <td th:text="${c.salary}"></td>
-                <td th:text="${c.startDate}"></td>
-                <td th:text="${c.endDate}"></td>
-                <td th:text="${c.employee.employeeName}"></td>
-                <td>
+                                var status = { text: 'Còn hạn', class: 'bg-success' };
+                                if (endDate < today) {
+                                    status = { text: 'Đã hết hạn', class: 'bg-danger' };
+                                } else if (endDate <= sevenDaysFromNow) {
+                                    status = { text: 'Sắp hết hạn', class: 'bg-warning' };
+                                }
+                            </script>
 
-                    <a th:onclick="|editContract(${c.id})|" style="color: blue; cursor: pointer;" class="fa-solid fa-pen-to-square ms-2"></a>
-                    <i th:onclick="|deleteContractById(${c.id})|" style="color: red; cursor: pointer;" class="fas fa-trash ms-2"></i>
-                </td>
-            </tr>
-
-            </tbody>
-
-        </table>
-
+                            <td th:text="${c.id}">1</td>
+                            <td>
+                                <b th:text="${c.contractName}">Hợp đồng lao động</b>
+                            </td>
+                            <td th:text="${c.employee != null ? c.employee.employeeName : 'N/A'}">Tên Nhân viên</td>
+                            <td th:text="${c.contractType}">Chính thức</td>
+                            <td th:text="${#numbers.formatDecimal(c.salary, 0, 'COMMA', 0, 'POINT')}"></td>
+                            <td>
+                                <span th:text="${c.startDate}"></span> - <span th:text="${c.endDate}"></span>
+                            </td>
+                            <td class="text-center">
+                                     <span class="badge" th:classappend="${'status.class'}" th:text="${'status.text'}">
+                                        </span>
+                                <script th:inline="javascript">
+                                    // Ghi trạng thái vào ô tương ứng
+                                    var currentRow = document.currentScript.parentElement.parentElement;
+                                    var statusCell = currentRow.cells[6];
+                                    statusCell.innerHTML = `<span class="badge ${status.class}">${status.text}</span>`;
+                                </script>
+                            </td>
+                            <td class="text-center">
+                                <a th:onclick="|editContract(${c.id})|" class="btn btn-sm btn-outline-primary me-1" title="Chỉnh sửa">
+                                    <i class="fas fa-pen-to-square"></i>
+                                </a>
+                                <a th:onclick="|deleteContractById(${c.id})|" class="btn btn-sm btn-outline-danger" title="Xóa">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
     </div>
-
 </section>
-
 </body>
 </html>

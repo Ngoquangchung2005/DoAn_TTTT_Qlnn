@@ -5,51 +5,68 @@
     <title>Sửa lương nhân viên</title>
 </head>
 <body>
-<section class="container mt-5">
-    <h4 class="text-center">Sửa lương cho nhân viên</h4>
-    <hr>
-    <form th:action="@{/salary-edit}" method="post">
-        <input type="hidden" name="id" th:value="${salary.id}" />
-
-        <div class="mb-3">
-            <label for="employeeId" class="form-label">Chọn nhân viên</label>
-            <select class="form-select" name="employeeId" id="employeeId" required>
-                <option value="">-- Chọn nhân viên --</option>
-                <option th:each="e : ${employees}"
-                        th:value="${e.id}"
-                        th:text="${e.employeeName}"
-                        th:selected="${e.id == salary.employeeId}">
-                </option>
-            </select>
-        </div>
-        <div class="mb-3">
-            <label for="month" class="form-label">Tháng lương</label>
-            <input type="month" class="form-control" id="month" name="month"
-                   th:value="${salary.month}" required>
+<section>
+    <div class="container-fluid">
+        <div class="mb-4 text-center">
+            <h3 class="fw-bold">Chỉnh sửa Bảng lương</h3>
+            <p class="text-muted">Cập nhật thông tin lương cho nhân viên.</p>
         </div>
 
+        <div class="row">
+            <div class="col-lg-6 offset-lg-3">
+                <div class="card">
+                    <div class="card-body p-4">
+                        <form th:action="@{/salary-edit}" method="post">
+                            <input type="hidden" name="id" th:value="${salary.id}" />
 
-        <div class="mb-3">
-            <label for="leaveDays" class="form-label">Số ngày nghỉ</label>
-            <input type="number" class="form-control" id="leaveDays" name="leaveDays" min="0" required
-                   th:value="${salary.leaveDays}" />
+                            <div class="mb-3">
+                                <label for="employeeId" class="form-label">Nhân viên</label>
+                                <select class="form-select" name="employeeId" id="employeeId" required>
+                                    <option value="">-- Chọn nhân viên --</option>
+                                    <option th:each="e : ${employees}"
+                                            th:value="${e.id}"
+                                            th:text="${e.employeeName} + ' (ID: HMP' + ${e.id} + ')'"
+                                            th:selected="${e.id == salary.employeeId}">
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="month" class="form-label">Tháng Lương</label>
+                                <input type="month" class="form-control" id="month" name="month" th:value="${salary.month}" required>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="leaveDays" class="form-label">Số Ngày Nghỉ</label>
+                                    <input type="number" class="form-control" id="leaveDays" name="leaveDays" min="0" required th:value="${salary.leaveDays}" />
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="bonus" class="form-label">Thưởng (VND)</label>
+                                    <input type="number" class="form-control" id="bonus" name="bonus" min="0" required th:value="${salary.bonus}" />
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="totalSalary" class="form-label">Tổng Lương (VND)</label>
+                                <input type="text" class="form-control" id="totalSalary" name="totalSalary" readonly
+                                       th:value="${#numbers.formatDecimal(salary.totalSalary, 0, 'COMMA', 0, 'POINT')}" />
+                            </div>
+
+                            <div class="text-end mt-4">
+                                <a th:href="@{/salarylist}" class="btn btn-secondary me-2">
+                                    <i class="fas fa-times me-2"></i>Hủy
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save me-2"></i>Cập nhật Lương
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
         </div>
-
-        <div class="mb-3">
-            <label for="bonus" class="form-label">Lương thưởng (VND)</label>
-            <input type="number" class="form-control" id="bonus" name="bonus" min="0" required
-                   th:value="${salary.bonus}" />
-        </div>
-
-        <div class="mb-3">
-            <label for="totalSalary" class="form-label">Tổng Lương (VND)</label>
-            <input type="number" class="form-control" id="totalSalary" name="totalSalary" readonly
-                   th:value="${salary.totalSalary}" />
-        </div>
-
-        <button type="submit" class="btn btn-primary">Cập nhật lương</button>
-    </form>
+    </div>
 </section>
-
 </body>
 </html>

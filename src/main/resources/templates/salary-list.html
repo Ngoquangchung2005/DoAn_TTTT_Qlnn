@@ -1,60 +1,69 @@
 <!DOCTYPE html>
-<html  xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
 <head>
   <meta charset="UTF-8">
-  <title>Insert title here</title>
+  <title>Quản lý Lương</title>
 </head>
 <body>
 <section>
-  <h4 style="text-align: center;">Mức lương các nhân viên tháng này</h4>
-  <hr>
-  <div class="container-fluid mt-3 table-tesponsive">
+  <div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h3 class="fw-bold">Quản lý Lương Nhân Viên</h3>
+      <a th:href="@{/salaryform}" class="btn btn-primary">
+        <i class="fas fa-calculator me-2"></i>Tính Lương Mới
+      </a>
+    </div>
 
-
-    <table id="example" class="display nowrap" style="width:100%">
-      <thead>
-      <tr>
-        <th>Mã Lương</th>
-        <th>Tên Nhân Viên</th>
-        <th>Email</th>
-          <th>Tháng lương</th>
-
-          <th>Số Ngày Nghỉ</th>
-        <th>Thưởng (VND)</th>
-        <th>Tổng Lương (VND)</th>
-        <th>Action</th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr th:each="salary : ${salaries}">
-        <td th:text="'SAL' + ${salary.id}"></td>
-        <td>
-                    <span th:each="emp : ${employees}"
-                          th:if="${emp.id} == ${salary.employeeId}"
-                          th:text="${emp.employeeName}"></span>
-        </td>
-        <td>
-                    <span th:each="emp : ${employees}"
-                          th:if="${emp.id} == ${salary.employeeId}"
-                          th:text="${emp.email}"></span>
-        </td>
-          <td th:text="${salary.month}"></td>
-
-          <td th:text="${salary.leaveDays}"></td>
-        <td th:text="${salary.bonus}"></td>
-        <td th:text="${salary.totalSalary}"></td>
-        <td>
-
-          <a th:onclick="|editSalary(${salary.id})|" style="color: blue; cursor: pointer;" class="fa-solid fa-pen-to-square ms-2"></a>
-          <i th:onclick="|deleteSalaryById(${salary.id})|" style="color: red; cursor: pointer;" class="fas fa-trash ms-2"></i>
-        </td>
-      </tr>
-      </tbody>
-    </table>
-
+    <div class="card">
+      <div class="card-body">
+        <div class="table-responsive">
+          <table id="example" class="table table-hover" style="width:100%">
+            <thead class="table-light">
+            <tr>
+              <th>Mã Lương</th>
+              <th>Tên Nhân Viên</th>
+              <th>Email</th>
+              <th>Tháng Lương</th>
+              <th class="text-center">Số Ngày Nghỉ</th>
+              <th>Thưởng (VND)</th>
+              <th>Tổng Lương (VND)</th>
+              <th class="text-center">Hành động</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="salary : ${salaries}">
+              <td th:text="'SAL' + ${salary.id}">SAL01</td>
+              <td>
+                                    <span th:each="emp : ${employees}"
+                                          th:if="${emp.id} == ${salary.employeeId}"
+                                          th:text="${emp.employeeName}">
+                                    </span>
+              </td>
+              <td>
+                                    <span th:each="emp : ${employees}"
+                                          th:if="${emp.id} == ${salary.employeeId}"
+                                          th:text="${emp.email}">
+                                    </span>
+              </td>
+              <td th:text="${salary.month}">2024-10</td>
+              <td class="text-center" th:text="${salary.leaveDays}">0</td>
+              <td th:text="${#numbers.formatDecimal(salary.bonus, 0, 'COMMA', 0, 'POINT')}">0</td>
+              <td class="fw-bold" th:text="${#numbers.formatDecimal(salary.totalSalary, 0, 'COMMA', 0, 'POINT')}">20,000,000</td>
+              <td class="text-center">
+                <a th:onclick="|editSalary(${salary.id})|" class="btn btn-sm btn-outline-primary me-1" title="Chỉnh sửa">
+                  <i class="fas fa-pen-to-square"></i>
+                </a>
+                <a th:onclick="|deleteSalaryById(${salary.id})|" class="btn btn-sm btn-outline-danger" title="Xóa">
+                  <i class="fas fa-trash"></i>
+                </a>
+              </td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
   </div>
-
 </section>
-
 </body>
 </html>
